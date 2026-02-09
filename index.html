@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn { background: #ff4b5c; color: white; }
+.btn-alt { background: #eee; }
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s ease-in;
+}
+
+@keyframes float {
+  to { transform: translateY(-600px); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+  </style>
+</head>
+<body>
+  <div class="card" id="screen1">
+  <h1>Hii my monne 💌</h1>
+  <p>I made a tiny game just for you…</p>
+  <button class="btn" onclick="nextScreen(1)">Start 💕</button>
+</div>
+
+<div class="card hidden" id="screen2">
+  <h2>Question 1 😏</h2>
+  <p>What makes my heart race every time?</p>
+  <button class="btn-alt" onclick="wrong()">Your jokes 🙄</button>
+  <button class="btn" onclick="nextScreen(2)">The way you look at me 👀💘</button>
+</div>
+
+<div class="card hidden" id="screen3">
+  <h2>Question 2 💘</h2>
+  <p>When do I feel the happiest?</p>
+  <button class="btn" onclick="nextScreen(3)">When I'm with you 💞</button>
+  <button class="btn-alt" onclick="wrong()">When I sleep 😴</button>
+</div>
+
+<div class="card hidden" id="screen4">
+  <h2>Question 3 😏💖</h2>
+  <p><strong>
+    “Un name phone-la pop-up aagumbodhe,<br>
+    face-la smile automatic-aa vandhudhu 😏💘”
+  </strong></p>
+  <button class="btn" onclick="nextScreen(4)">Enakkaga thaan 😌💖</button>
+  <button class="btn-alt" onclick="wrong()">Ellaarukkum 🙄</button>
+</div>
+
+<div class="card hidden" id="screen5">
+  <h1>You Win 🎉</h1>
+  <h2>Will you be my Valentine? 💌</h2>
+  <button class="btn" onclick="yes()">YES ABSOLUTELY 💖</button>
+  <button class="btn" onclick="yes()">YES DEFINITELY 💘</button>
+</div>
+
+<div class="card hidden" id="screen6">
+  <h1>YAYYY 💕</h1>
+  <h2>I love you forever 💖</h2>
+  <p style="margin-top:15px; font-size:15px; color:#555;">
+    (now please take me on a date and get me flowers…  
+    otherwise <strong>OVER</strong> 🙂)
+  </p>
+</div>
+
+  <script>
+    function nextScreen(num) {
+  document.getElementById("screen" + num).classList.add("hidden");
+  document.getElementById("screen" + (num + 1)).classList.remove("hidden");
+}
+
+function wrong() {
+  alert("Aiyo wrong 😌 Try again!");
+}
+
+function yes() {
+  document.getElementById("screen5").classList.add("hidden");
+  document.getElementById("screen6").classList.remove("hidden");
+  hearts();
+  confetti();
+}
+
+function hearts() {
+  for (let i = 0; i < 20; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.top = "100vh";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }
+}
+
+function confetti() {
+  const colors = ["#ff4b5c", "#ffd166", "#06d6a0", "#118ab2"];
+  for (let i = 0; i < 50; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+  </script>
+
+</body>
+</html>
